@@ -1,0 +1,6 @@
+# Sensitive data
+.env
+data
+
+# Local preferences
+.vscode
