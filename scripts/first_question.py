@@ -13,6 +13,7 @@ import csv
 import json
 import os
 import sys
+import time
 from datetime import date, datetime
 from pathlib import Path
 
@@ -147,13 +148,15 @@ def main():
     # Fetch book fragment content
     passage = load_file(PASSAGE_FILE)
     # Build the request
-    print("Creating client for Antrhopic's API...")
+    print("Creating client for Anthropic's API...")
+    start = time.perf_counter()
     client = anthropic.Anthropic(api_key=load_api_key())
-    print("Done creating client")
+    print(f"Done creating client ({time.perf_counter() - start:.2f} s)")
     request = build_request(passage)
     # Send and process the request
     try:
         print("Calling Anthropic's API...")
+        start = time.perf_counter()
         response = client.messages.create(**request)
     except anthropic.AuthenticationError:
         sys.exit("The API rejected the key. Check ANTHROPIC_API_KEY in .env.")
@@ -164,7 +167,8 @@ def main():
     except anthropic.APIConnectionError:
         sys.exit("Could not reach the API. Check your connection.")
     # Calculate the cost and log it first: the call is already paid for
-    print("Done! Processing model's output...")
+    print(f"Done! ({time.perf_counter() - start:.2f} s) Processing model's output...")
+    start = time.perf_counter()
     data = response.model_dump()
     usage = data["usage"]
     cost = cost_usd(usage)
@@ -172,6 +176,7 @@ def main():
     # Keep the question, then show it
     text = extract_text(data["content"])
     log_output(text, data["stop_reason"])
+    print(f"Output processed ({time.perf_counter() - start:.2f} s)\n")
     print(text)
     print(
         f"\ninput {usage['input_tokens']} tokens, output {usage['output_tokens']} tokens, "

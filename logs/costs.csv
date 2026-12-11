@@ -1,3 +1,4 @@
 date,model,input_tokens,output_tokens,cost_usd
 2026-12-11,claude-haiku-5-5,1770,376,0.000365
 2026-12-11,claude-haiku-5-5,1770,149,0.000251
+2026-12-11,claude-haiku-5-5,1770,329,0.000342
