@@ -4,3 +4,6 @@ data
 
 # Local preferences
 .vscode
+
+# Model output built from private source text
+logs/questions.jsonl
